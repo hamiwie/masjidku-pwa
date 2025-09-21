@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Sistem Pengurusan Masjid Digital untuk kemudahan pengurusan masjid dan ahli qariah">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="MasjidKu">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <!-- Google Sign-In Client ID -->
+  <!-- IMPORTANT: Replace YOUR_WEB_CLIENT_ID with your actual Google OAuth 2.0 web client ID -->
+  <!-- To get a client ID:
+       1. Go to https://console.cloud.google.com/
+       2. Create or select a project
+       3. Enable Google Drive API
+       4. Create OAuth 2.0 credentials for Web application
+       5. Add authorized JavaScript origins (e.g., http://localhost:5000, https://yourdomain.com)
+       6. Copy the client ID and paste it below
+  -->
+  <meta name="google-signin-client_id" content="YOUR_WEB_CLIENT_ID.apps.googleusercontent.com">
+
+  <title>MasjidKu Malaysia</title>
+  <link rel="manifest" href="manifest.json">
+
+  <script>
+    // The value below is injected by flutter build, do not touch.
+    const serviceWorkerVersion = null;
+  </script>
+  <!-- This script adds the flutter initialization JS code -->
+  <script src="flutter_bootstrap.js" async></script>
+</head>
+<body>
+  <!-- Loading indicator -->
+  <div id="loading" style="
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #1976D2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  ">
+    <div style="
+      width: 120px;
+      height: 120px;
+      background-color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      margin-bottom: 24px;
+    ">
+      <svg width="60" height="60" viewBox="0 0 24 24" fill="#1976D2">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+        <path d="M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/>
+        <circle cx="12" cy="12" r="2"/>
+      </svg>
+    </div>
+    <h1 style="color: white; font-size: 28px; margin: 0; font-weight: 600;">MasjidKu</h1>
+    <p style="color: rgba(255,255,255,0.8); font-size: 16px; margin-top: 8px;">Sistem Pengurusan Masjid Digital</p>
+    <div style="margin-top: 32px;">
+      <div style="
+        width: 200px;
+        height: 4px;
+        background-color: rgba(255,255,255,0.3);
+        border-radius: 2px;
+        overflow: hidden;
+      ">
+        <div style="
+          width: 30%;
+          height: 100%;
+          background-color: white;
+          border-radius: 2px;
+          animation: loading 1.5s ease-in-out infinite;
+        "></div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes loading {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(350%);
+      }
+    }
+
+    /* Hide loading indicator when Flutter is ready */
+    body.flutter-ready #loading {
+      display: none !important;
+    }
+  </style>
+
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      document.body.classList.add('flutter-ready');
+    });
+  </script>
+</body>
+</html>
